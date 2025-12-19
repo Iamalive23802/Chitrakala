@@ -6,6 +6,7 @@ interface Category {
   id: string;
   name: string;
   slug: string;
+  description?: string | null;
   is_active: boolean;
   icon?: string | null;
   color?: string;
@@ -193,14 +194,6 @@ const TemplateLibrary: React.FC = () => {
       return 'bg-gray-500/10 text-gray-600 dark:text-gray-400 border-gray-500/20';
     }
     return 'bg-gray-500/10 text-gray-600 dark:text-gray-400 border-gray-500/20';
-  };
-
-  const getStatusColor = (status: string) => {
-    const statusLower = status.toLowerCase();
-    if (statusLower === 'active') return 'green';
-    if (statusLower === 'draft') return 'yellow';
-    if (statusLower === 'archived') return 'gray';
-    return 'gray';
   };
 
   const getCategoryBadgeClass = (color: string) => {
