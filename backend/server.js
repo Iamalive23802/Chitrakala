@@ -872,8 +872,14 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Chitrakal API is running' });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📱 API endpoints available at http://localhost:${PORT}/api`);
-});
+// Export app for Vercel serverless functions
+module.exports = app;
+
+// Only start server if not in Vercel environment
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`📱 API endpoints available at http://localhost:${PORT}/api`);
+  });
+}
 
